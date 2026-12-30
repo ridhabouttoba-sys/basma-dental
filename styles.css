@@ -1640,3 +1640,194 @@ h5 {
     padding-inline-end: 14px;
   }
 }
+
+/* ==========================================================================
+   Editorial Posts & Offers (Live Controlled from Admin Dashboard)
+   ========================================================================== */
+[hidden] {
+  display: none !important;
+}
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.post-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.post-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.post-media {
+  aspect-ratio: 16 / 10;
+  background: var(--stone);
+  overflow: hidden;
+}
+
+.post-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease);
+}
+
+.post-card:hover .post-media img {
+  transform: scale(1.045);
+}
+
+.post-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.post-cat {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--gold-tint);
+  color: #846331;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.post-body h3 {
+  font-size: 18.5px;
+  line-height: 1.4;
+  margin-top: 12px;
+}
+
+.post-body p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  margin-top: 8px;
+  flex: 1;
+}
+
+.post-read {
+  margin-top: 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Post Reader Modal */
+.post-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(21, 20, 19, 0.55);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.post-modal-card {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: 88svh;
+  overflow-y: auto;
+  background: var(--card);
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+}
+
+.post-modal-close {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 14px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(250, 248, 244, 0.92);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.post-modal-media {
+  aspect-ratio: 16 / 9;
+  background: var(--stone);
+  overflow: hidden;
+}
+
+.post-modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-modal-body {
+  padding: 28px 30px 32px;
+}
+
+.post-modal-body h3 {
+  font-size: clamp(22px, 2.6vw, 28px);
+  margin-top: 12px;
+  line-height: 1.35;
+}
+
+.post-modal-body p {
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+
+.post-modal-foot {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1080px) {
+  .posts-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .posts-grid {
+    grid-template-columns: 1fr;
+  }
+  .post-modal-body {
+    padding: 22px 20px 26px;
+  }
+}
+

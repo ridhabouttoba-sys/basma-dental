@@ -823,8 +823,221 @@
     });
   }
 
+  /* ---------- Live CMS Content & Editorial Posts (XSS-Safe) ---------- */
+  const CMS_KEY = "basma_cms_v1";
+  const POSTS_KEY = "basma_posts_v1";
+
+  const DEFAULT_POSTS = [
+    {
+      id: "post-1",
+      title: "كيف تختار درجة التبييض المناسبة للون بشرتك؟",
+      category: "نصيحة طبية",
+      date: "2026-12-28",
+      excerpt: "دليل هادئ لفهم الفرق بين درجات A2 الطبيعية وA1 المتوازنة وBL2 الخزفية دون مبالغة.",
+      content:
+        "اختيار درجة بياض الأسنان لا يعني بالضرورة الوصول إلى أشد درجات البياض، بل اختيار درجة تنسجم مع بياض العينين ولون البشرة الطبيعي.\n\nفي استوديو بسمة نبدأ دائماً بمعاينة ضوئية هادئة للدرجات (A2 للدفء الطبيعي، A1 للإشراقة المتوازنة، وBL2 للبياض الناصع)، مع حماية كاملة لطبقة المينا ومنع التحسس بعد الجلسة.",
+      image: "assets/3d-veneer.jpg",
+      status: "published"
+    },
+    {
+      id: "post-2",
+      title: "التقويم الشفاف أم التقليدي؟ مقارنة دقيقة لراحتك",
+      category: "علاجات 3D",
+      date: "2026-12-24",
+      excerpt: "تعرّف على مزايا القوالب الشفافة المصممة رقمياً بالمسح ثلاثي الأبعاد دون أسلاك معدنية.",
+      content:
+        "بفضل تقنية المسح الرقمي ثلاثي الأبعاد، أصبح بإمكانك رؤية النتيجة المتوقعة لاصطفاف أسنانك قبل بدء العلاج.\n\nيتميز التقويم الشفاف بسهولة إزالته أثناء الأكل وتنظيف الأسنان، وشفافيته العالية التي تجعله شبه غير مرئي في الاجتماعات والحياة اليومية.",
+      image: "assets/3d-aligner.jpg",
+      status: "published"
+    },
+    {
+      id: "post-3",
+      title: "عرض الاستشارة الرقمية المجانية للشهر الحالي",
+      category: "عرض خاص",
+      date: "2026-12-20",
+      excerpt: "احجز استشارتك الخاصة واحصل على فحص سريري أولي مع خطة علاج واضحة ومفصلة.",
+      content:
+        "نرحب بكم في استوديو بسمة لتجربة رعاية أسنان هادئة بدون انتظار طويل. يشمل هذا العرض الاستشارة السريرية الأولى وشرح كافة خيارات الزراعة الرقمية أو التجميل أو التقويم الشفاف مع جدول دفعات مرن بدون فوائد.",
+      image: "assets/suite.jpg",
+      status: "published"
+    }
+  ];
+
+  function safeImageUrl(url) {
+    const u = String(url || "").trim();
+    if (!u) return "";
+    if (/^(https?:\/\/|data:image\/(?:png|jpeg|jpg|webp);base64,|assets\/)/i.test(u)) {
+      return u;
+    }
+    return "";
+  }
+
+  function applyCmsMap(cms) {
+    if (!cms || typeof cms !== "object") return;
+    $$("[data-cms]").forEach((el) => {
+      const key = el.getAttribute("data-cms");
+      if (Object.prototype.hasOwnProperty.call(cms, key) && typeof cms[key] === "string" && cms[key].trim() !== "") {
+        el.textContent = cms[key];
+      }
+    });
+    if (cms["contact.phone"]) {
+      const cleanTel = cms["contact.phone"].replace(/[^\d+]/g, "");
+      if (cleanTel.length >= 6) {
+        $$('a[href^="tel:"]').forEach((a) => a.setAttribute("href", `tel:${cleanTel}`));
+      }
+    }
+    if (cms["studio.brandName"]) {
+      const bn = $(".brand-name");
+      if (bn) bn.textContent = cms["studio.brandName"];
+      document.title = `${cms["studio.brandName"]} | استوديو طب الأسنان التجميلي والرقمي`;
+    }
+  }
+
+  function openPostModal(post) {
+    const modal = $("#post-modal");
+    if (!modal) return;
+    $("#pm-cat").textContent = post.category || "مقال طبي";
+    $("#pm-date").textContent = post.date || "";
+    $("#pm-title").textContent = post.title || "";
+    $("#pm-content").textContent = post.content || post.excerpt || "";
+    const imgUrl = safeImageUrl(post.image);
+    const media = $("#pm-media");
+    const img = $("#pm-img");
+    if (imgUrl) {
+      img.src = imgUrl;
+      img.alt = post.title || "";
+      media.hidden = false;
+    } else {
+      media.hidden = true;
+      img.removeAttribute("src");
+    }
+    modal.hidden = false;
+  }
+
+  function renderPosts(posts) {
+    const section = $("#posts");
+    const grid = $("#posts-grid");
+    if (!section || !grid) return;
+    const published = (Array.isArray(posts) ? posts : []).filter((p) => p && p.status !== "draft");
+    if (!published.length) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    grid.innerHTML = "";
+    published.forEach((p) => {
+      const card = document.createElement("article");
+      card.className = "post-card reveal in";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+
+      const imgUrl = safeImageUrl(p.image);
+      if (imgUrl) {
+        const media = document.createElement("div");
+        media.className = "post-media";
+        const img = document.createElement("img");
+        img.src = imgUrl;
+        img.alt = p.title || "";
+        img.loading = "lazy";
+        media.appendChild(img);
+        card.appendChild(media);
+      }
+
+      const body = document.createElement("div");
+      body.className = "post-body";
+
+      const meta = document.createElement("div");
+      meta.className = "post-meta";
+      const cat = document.createElement("span");
+      cat.className = "post-cat";
+      cat.textContent = p.category || "مقال";
+      const dt = document.createElement("span");
+      dt.className = "ltr";
+      dt.textContent = p.date || "";
+      meta.appendChild(cat);
+      meta.appendChild(dt);
+
+      const h3 = document.createElement("h3");
+      h3.textContent = p.title || "";
+
+      const ex = document.createElement("p");
+      ex.textContent = p.excerpt || "";
+
+      const read = document.createElement("span");
+      read.className = "post-read";
+      read.textContent = "اقرأ المزيد ←";
+
+      body.appendChild(meta);
+      body.appendChild(h3);
+      body.appendChild(ex);
+      body.appendChild(read);
+      card.appendChild(body);
+
+      const open = () => openPostModal(p);
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function initCmsAndPosts() {
+    let localCms = {};
+    let localPosts = DEFAULT_POSTS;
+    try {
+      const cRaw = localStorage.getItem(CMS_KEY);
+      if (cRaw) localCms = JSON.parse(cRaw);
+    } catch (_) {}
+    try {
+      const pRaw = localStorage.getItem(POSTS_KEY);
+      if (pRaw) {
+        const parsed = JSON.parse(pRaw);
+        if (Array.isArray(parsed)) localPosts = parsed;
+      } else {
+        localStorage.setItem(POSTS_KEY, JSON.stringify(DEFAULT_POSTS));
+      }
+    } catch (_) {}
+
+    applyCmsMap(localCms);
+    renderPosts(localPosts);
+
+    const modal = $("#post-modal");
+    if (modal) {
+      const close = () => (modal.hidden = true);
+      $("#post-modal-close")?.addEventListener("click", close);
+      $("#pm-book-cta")?.addEventListener("click", close);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) close();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.hidden) close();
+      });
+    }
+
+    // Optional live Cloudflare D1 /api/content hydration
+    fetch("/api/content", { headers: { Accept: "application/json" } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !data.ok) return;
+        if (data.cms && typeof data.cms === "object") {
+          localStorage.setItem(CMS_KEY, JSON.stringify(data.cms));
+          applyCmsMap(data.cms);
+        }
+        if (Array.isArray(data.posts)) {
+          localStorage.setItem(POSTS_KEY, JSON.stringify(data.posts));
+          renderPosts(data.posts);
+        }
+      })
+      .catch(() => {});
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initHeader();
+    initCmsAndPosts();
     init3DInteractions();
     initCad3DLab();
     initPhotoParallax();

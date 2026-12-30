@@ -1,6 +1,5 @@
 /* ==========================================================================
-   لوحة التحكم — استوديو بسمة لطب الأسنان
-   نفس هوية الموقع: عاجي دافئ · حجر طبيعي · فحمي · شامبانيا ذهبي
+   لوحة التحكم الآمنة — استوديو بسمة لطب الأسنان
    ========================================================================== */
 
 :root {
@@ -42,7 +41,8 @@ body {
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -56,6 +56,10 @@ button {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .ltr {
@@ -80,12 +84,17 @@ a {
   font-weight: 600;
   font-size: 14px;
   white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 }
 
-.btn-dark:hover {
+.btn-dark:hover:not(:disabled) {
   background: #2b2825;
   transform: translateY(-1px);
+}
+
+.btn-dark:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .pill-outline {
@@ -108,6 +117,12 @@ a {
   background: var(--stone);
 }
 
+.btn-xs {
+  min-height: 34px;
+  padding-inline: 14px;
+  font-size: 12.5px;
+}
+
 .input {
   width: 100%;
   min-height: 44px;
@@ -118,6 +133,7 @@ a {
   color: var(--ink);
   font-size: 14px;
   outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .input:focus {
@@ -125,8 +141,10 @@ a {
   background: #fff;
 }
 
-[hidden] {
-  display: none !important;
+.textarea {
+  resize: vertical;
+  min-height: 76px;
+  line-height: 1.7;
 }
 
 /* Lock Screen */
@@ -135,12 +153,11 @@ a {
   display: grid;
   place-items: center;
   padding: 24px;
-  background:
-    radial-gradient(60% 60% at 50% 45%, #f5efe4 0%, var(--bg) 100%);
+  background: radial-gradient(60% 60% at 50% 45%, #f5efe4 0%, var(--bg) 100%);
 }
 
 .lock-card {
-  width: min(400px, 100%);
+  width: min(440px, 100%);
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 24px;
@@ -153,7 +170,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .lock-brand span {
@@ -169,6 +186,19 @@ a {
   padding-inline-start: 10px;
 }
 
+.sec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--ok-tint);
+  color: var(--ok);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
 .lock-card h1 {
   font-size: 21px;
   color: var(--ink);
@@ -180,19 +210,28 @@ a {
   margin-bottom: 22px;
 }
 
-.pin-input {
-  text-align: center;
-  letter-spacing: 0.4em;
-  font-size: 20px;
-  font-weight: 700;
+.field-login {
+  text-align: start;
   margin-bottom: 14px;
+}
+
+.field-login label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
 }
 
 .login-err {
   display: none;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--danger-tint);
   color: var(--danger);
   font-size: 13px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  text-align: start;
 }
 
 .login-err.show {
@@ -202,7 +241,8 @@ a {
 .demo-hint {
   display: block;
   margin-top: 18px;
-  font-size: 12.5px;
+  font-size: 12px;
+  line-height: 1.7;
   color: var(--muted);
 }
 
@@ -210,16 +250,16 @@ a {
 .app {
   min-height: 100svh;
   display: grid;
-  grid-template-columns: 256px 1fr;
+  grid-template-columns: 264px 1fr;
 }
 
 .sidebar {
   background: var(--card);
   border-inline-end: 1px solid var(--line);
-  padding: 28px 20px;
+  padding: 28px 18px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
   position: sticky;
   top: 0;
   height: 100svh;
@@ -239,7 +279,7 @@ a {
 }
 
 .brand-sub {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -280,6 +320,16 @@ a {
   border-top: 1px solid var(--line);
 }
 
+.session-pill {
+  font-size: 11.5px;
+  text-align: center;
+  color: var(--ok);
+  background: var(--ok-tint);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
 .logout-btn {
   font-size: 13px;
   color: var(--muted);
@@ -290,10 +340,26 @@ a {
   color: var(--danger);
 }
 
-/* Main Content */
+/* Main Area */
 .main {
-  padding: 32px clamp(20px, 3.5vw, 44px);
+  padding: 28px clamp(20px, 3.5vw, 44px) 56px;
   min-width: 0;
+}
+
+.warn-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: var(--gold-tint);
+  border: 1px solid rgba(176, 139, 84, 0.35);
+  color: #6b4f26;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .topbar {
@@ -302,7 +368,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .topbar h2 {
@@ -337,6 +403,10 @@ a {
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
   margin-bottom: 22px;
+}
+
+.kpis-3 {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .kpi {
@@ -510,7 +580,109 @@ a {
   color: var(--muted);
 }
 
-/* Services & Doctors Lists */
+/* Posts Admin Grid */
+.posts-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.post-admin-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+}
+
+.post-admin-media {
+  aspect-ratio: 16 / 9.5;
+  background: var(--stone);
+  overflow: hidden;
+}
+
+.post-admin-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-admin-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.post-admin-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.status-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.status-pill.published {
+  background: var(--ok-tint);
+  color: var(--ok);
+}
+
+.status-pill.draft {
+  background: var(--gold-tint);
+  color: #7d5d2f;
+}
+
+.post-admin-body h3 {
+  font-size: 16px;
+  color: var(--ink);
+  margin-top: 10px;
+  line-height: 1.4;
+}
+
+.post-admin-body p {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-top: 6px;
+  flex: 1;
+}
+
+.post-admin-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--stone);
+}
+
+/* CMS Groups */
+.cms-groups {
+  display: grid;
+  gap: 18px;
+}
+
+.cms-foot {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Lists & Settings */
 .grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -527,6 +699,7 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 12px 14px;
   border-radius: 12px;
   background: var(--bg);
@@ -535,7 +708,7 @@ a {
 
 .clean-list strong {
   color: var(--ink);
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .clean-list span {
@@ -544,11 +717,14 @@ a {
   font-weight: 600;
 }
 
-/* Settings & Modal */
+.clean-list span.ok-txt {
+  color: var(--ok);
+}
+
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 14px;
 }
 
 .field {
@@ -567,16 +743,25 @@ a {
   color: var(--ink);
 }
 
-.storage-pill {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  padding-inline: 14px;
-  border-radius: 12px;
-  background: var(--ok-tint);
-  color: var(--ok);
-  font-size: 13px;
-  font-weight: 600;
+.pw-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--stone);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.pw-meter span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--danger);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.pw-hint {
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .saved-msg {
@@ -585,6 +770,11 @@ a {
   font-weight: 600;
 }
 
+.saved-msg.err {
+  color: var(--danger);
+}
+
+/* Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -595,16 +785,18 @@ a {
   padding: 20px;
 }
 
-.modal-backdrop[hidden] {
-  display: none;
-}
-
 .modal {
   width: min(560px, 100%);
+  max-height: 90svh;
+  overflow-y: auto;
   background: var(--card);
   border-radius: 22px;
   padding: 26px;
   box-shadow: var(--shadow);
+}
+
+.modal-lg {
+  width: min(680px, 100%);
 }
 
 .modal-head {
@@ -637,6 +829,12 @@ a {
   margin-top: 6px;
 }
 
+@media (max-width: 1120px) {
+  .posts-admin-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 @media (max-width: 960px) {
   .app {
     grid-template-columns: 1fr;
@@ -659,14 +857,20 @@ a {
   }
   .side-foot {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     padding-top: 10px;
   }
-  .kpis {
+  .session-pill {
+    flex: 1 1 100%;
+  }
+  .kpis,
+  .kpis-3 {
     grid-template-columns: 1fr 1fr;
   }
   .grid-2,
-  .form-grid {
+  .form-grid,
+  .posts-admin-grid {
     grid-template-columns: 1fr;
   }
 }

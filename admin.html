@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>لوحة التحكم | استوديو بسمة لطب الأسنان</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <title>لوحة التحكم الآمنة | استوديو بسمة لطب الأسنان</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,87 +18,112 @@
     <link rel="stylesheet" href="admin.css" />
   </head>
   <body>
-    <!-- Minimal Lock Screen (Demo PIN: 2026) -->
+    <!-- Secure Login Screen (Salted SHA-256 + Rate Limit + Auto-Lock) -->
     <div class="lock-screen" id="lock-screen">
       <div class="lock-card">
         <div class="lock-brand">
           <span>بسمة</span>
-          <small>لوحة الإدارة</small>
+          <small>لوحة الإدارة الآمنة</small>
+        </div>
+        <div class="sec-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+          تشفير SHA-256 وحماية من التخمين
         </div>
         <h1>تسجيل دخول الإدارة</h1>
-        <p>أدخل رمز الدخول للوصول إلى حجوزات العيادة والإعدادات.</p>
-        <form id="login-form" novalidate>
-          <input
-            type="password"
-            id="pin-input"
-            class="input pin-input"
-            inputmode="numeric"
-            placeholder="••••"
-            maxlength="8"
-            autocomplete="current-password"
-          />
-          <div class="login-err" id="login-err">رمز الدخول غير صحيح.</div>
-          <button type="submit" class="btn-dark w-full">دخول إلى لوحة التحكم</button>
+        <p>أدخل اسم المستخدم وكلمة المرور للتحكم في الحجوزات والمنشورات ونصوص الموقع.</p>
+        <form id="login-form" novalidate autocomplete="off">
+          <div class="field-login">
+            <label for="user-input">اسم المستخدم</label>
+            <input
+              type="text"
+              id="user-input"
+              class="input ltr"
+              placeholder="admin"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <div class="field-login">
+            <label for="pass-input">كلمة المرور</label>
+            <input
+              type="password"
+              id="pass-input"
+              class="input ltr"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <div class="login-err" id="login-err" role="alert"></div>
+          <button type="submit" class="btn-dark w-full" id="login-btn">دخول آمن إلى لوحة التحكم</button>
         </form>
-        <small class="demo-hint">رمز المعاينة الافتراضي: <strong class="ltr">2026</strong></small>
+        <small class="demo-hint">
+          الدخول الأول للمعاينة: <strong class="ltr">admin</strong> / <strong class="ltr">Basma@2026!</strong><br />
+          يُنصح بتغيير كلمة المرور فور الدخول من تبويب «الأمان والإعدادات».
+        </small>
       </div>
     </div>
 
     <!-- Dashboard App Shell -->
     <div class="app" id="app" hidden>
-      <!-- Sidebar -->
       <aside class="sidebar" id="sidebar">
         <div class="side-head">
           <a href="index.html" class="brand">
             <span class="brand-name">بسمة</span>
-            <span class="brand-sub">إدارة الاستوديو</span>
+            <span class="brand-sub">إدارة المحتوى والحجوزات</span>
           </a>
         </div>
 
         <nav class="side-nav" aria-label="أقسام لوحة التحكم">
           <button type="button" class="nav-item active" data-view="bookings">الحجوزات والمواعيد</button>
+          <button type="button" class="nav-item" data-view="posts">المنشورات والمقالات</button>
+          <button type="button" class="nav-item" data-view="cms">نصوص الموقع والأوصاف</button>
           <button type="button" class="nav-item" data-view="services">العلاجات والأطباء</button>
-          <button type="button" class="nav-item" data-view="settings">ساعات العمل والإعدادات</button>
+          <button type="button" class="nav-item" data-view="settings">الأمان والإعدادات</button>
         </nav>
 
         <div class="side-foot">
-          <a href="index.html" class="pill-outline w-full">عرض الموقع العام</a>
-          <button type="button" class="logout-btn" id="logout-btn">تسجيل الخروج</button>
+          <div class="session-pill" id="session-pill">جلسة محمية · قفل تلقائي 15 د</div>
+          <a href="index.html" target="_blank" rel="noopener" class="pill-outline w-full">عرض الموقع العام</a>
+          <button type="button" class="logout-btn" id="logout-btn">قفل اللوحة وتسجيل الخروج</button>
         </div>
       </aside>
 
-      <!-- Main Area -->
       <main class="main">
+        <!-- Default password warning banner -->
+        <div class="warn-banner" id="default-pw-banner" hidden>
+          <span>أنت تستخدم كلمة المرور الافتراضية للمعاينة. لحماية أقوى، قم بتغييرها الآن من قسم «الأمان والإعدادات».</span>
+          <button type="button" class="pill-outline btn-xs" id="goto-security-btn">تغيير كلمة المرور</button>
+        </div>
+
         <header class="topbar">
           <div>
             <h2 id="view-title">الحجوزات والمواعيد</h2>
             <p id="view-sub">إدارة طلبات الحجز الواردة من الموقع وحالات المواعيد.</p>
           </div>
-          <div class="topbar-actions">
+          <div class="topbar-actions" id="topbar-actions-bookings">
             <button type="button" class="pill-outline" id="export-btn">تصدير CSV</button>
             <button type="button" class="btn-dark" id="open-add-btn">+ حجز جديد</button>
+          </div>
+          <div class="topbar-actions" id="topbar-actions-posts" hidden>
+            <button type="button" class="btn-dark" id="open-post-btn">+ منشور جديد</button>
+          </div>
+          <div class="topbar-actions" id="topbar-actions-cms" hidden>
+            <button type="button" class="pill-outline" id="cms-reset-btn">استعادة الافتراضي</button>
+            <button type="button" class="btn-dark" id="cms-save-top-btn">حفظ التعديلات</button>
           </div>
         </header>
 
         <!-- View 1: Bookings -->
         <section class="view active" id="view-bookings">
-          <div class="kpis" id="kpis">
-            <div class="kpi">
-              <span>إجمالي الحجوزات</span>
-              <strong id="kpi-total">0</strong>
-            </div>
-            <div class="kpi">
-              <span>قيد الانتظار</span>
-              <strong id="kpi-pending" class="gold">0</strong>
-            </div>
-            <div class="kpi">
-              <span>مواعيد مؤكدة</span>
-              <strong id="kpi-confirmed" class="ok">0</strong>
-            </div>
-            <div class="kpi">
-              <span>مكتملة</span>
-              <strong id="kpi-completed">0</strong>
-            </div>
+          <div class="kpis">
+            <div class="kpi"><span>إجمالي الحجوزات</span><strong id="kpi-total">0</strong></div>
+            <div class="kpi"><span>قيد الانتظار</span><strong id="kpi-pending" class="gold">0</strong></div>
+            <div class="kpi"><span>مواعيد مؤكدة</span><strong id="kpi-confirmed" class="ok">0</strong></div>
+            <div class="kpi"><span>مكتملة</span><strong id="kpi-completed">0</strong></div>
           </div>
 
           <div class="panel">
@@ -137,7 +163,153 @@
           </div>
         </section>
 
-        <!-- View 2: Services & Doctors -->
+        <!-- View 2: Posts & Articles Manager -->
+        <section class="view" id="view-posts">
+          <div class="kpis kpis-3">
+            <div class="kpi"><span>إجمالي المنشورات</span><strong id="kpi-posts-total">0</strong></div>
+            <div class="kpi"><span>منشورة للزوار</span><strong id="kpi-posts-pub" class="ok">0</strong></div>
+            <div class="kpi"><span>مسودات مخفية</span><strong id="kpi-posts-draft" class="gold">0</strong></div>
+          </div>
+
+          <div class="posts-admin-grid" id="posts-admin-grid"></div>
+          <div class="panel empty" id="posts-empty" hidden>لا توجد منشورات حالياً. اضغط «+ منشور جديد» لإضافة أول مقال أو عرض.</div>
+        </section>
+
+        <!-- View 3: Live CMS Texts & Descriptions Editor -->
+        <section class="view" id="view-cms">
+          <form id="cms-form" class="cms-groups">
+            <div class="panel">
+              <h3 class="panel-title">الواجهة الرئيسية (Hero)</h3>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="c-hero-kicker">النص العلوي الصغير</label>
+                  <input id="c-hero-kicker" class="input" data-cms-field="hero.kicker" type="text" />
+                </div>
+                <div class="field">
+                  <label for="c-hero-title1">العنوان الرئيسي — السطر الأول</label>
+                  <input id="c-hero-title1" class="input" data-cms-field="hero.title1" type="text" />
+                </div>
+                <div class="field">
+                  <label for="c-hero-title2">العنوان الرئيسي — السطر الثاني</label>
+                  <input id="c-hero-title2" class="input" data-cms-field="hero.title2" type="text" />
+                </div>
+                <div class="field full">
+                  <label for="c-hero-lead">الوصف المختصر تحت العنوان</label>
+                  <textarea id="c-hero-lead" class="input textarea" data-cms-field="hero.lead" rows="2"></textarea>
+                </div>
+                <div class="field">
+                  <label for="c-hero-cta">نص زر الحجز الرئيسي</label>
+                  <input id="c-hero-cta" class="input" data-cms-field="hero.cta" type="text" />
+                </div>
+                <div class="field">
+                  <label for="c-brand">اسم العلامة في الأعلى</label>
+                  <input id="c-brand" class="input" data-cms-field="studio.brandName" type="text" />
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">قسم العلاجات ثلاثية الأبعاد (3D Cards)</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label>العنوان الصغير</label>
+                  <input class="input" data-cms-field="treatments.kicker" type="text" />
+                </div>
+                <div class="field">
+                  <label>عنوان القسم</label>
+                  <input class="input" data-cms-field="treatments.title" type="text" />
+                </div>
+                <div class="field full">
+                  <label>وصف القسم</label>
+                  <textarea class="input textarea" data-cms-field="treatments.intro" rows="2"></textarea>
+                </div>
+
+                <div class="field">
+                  <label>البطاقة 01 — العنوان</label>
+                  <input class="input" data-cms-field="t1.title" type="text" />
+                </div>
+                <div class="field">
+                  <label>البطاقة 01 — السطر الفرعي</label>
+                  <input class="input" data-cms-field="t1.meta" type="text" />
+                </div>
+                <div class="field full">
+                  <label>البطاقة 01 — الوصف</label>
+                  <textarea class="input textarea" data-cms-field="t1.desc" rows="2"></textarea>
+                </div>
+
+                <div class="field">
+                  <label>البطاقة 02 — العنوان</label>
+                  <input class="input" data-cms-field="t2.title" type="text" />
+                </div>
+                <div class="field">
+                  <label>البطاقة 02 — السطر الفرعي</label>
+                  <input class="input" data-cms-field="t2.meta" type="text" />
+                </div>
+                <div class="field full">
+                  <label>البطاقة 02 — الوصف</label>
+                  <textarea class="input textarea" data-cms-field="t2.desc" rows="2"></textarea>
+                </div>
+
+                <div class="field">
+                  <label>البطاقة 03 — العنوان</label>
+                  <input class="input" data-cms-field="t3.title" type="text" />
+                </div>
+                <div class="field">
+                  <label>البطاقة 03 — السطر الفرعي</label>
+                  <input class="input" data-cms-field="t3.meta" type="text" />
+                </div>
+                <div class="field full">
+                  <label>البطاقة 03 — الوصف</label>
+                  <textarea class="input textarea" data-cms-field="t3.desc" rows="2"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">المختبر الرقمي والمنشورات والاستوديو</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label>عنوان المختبر 3D</label>
+                  <input class="input" data-cms-field="lab.title" type="text" />
+                </div>
+                <div class="field">
+                  <label>عنوان قسم المنشورات</label>
+                  <input class="input" data-cms-field="posts.title" type="text" />
+                </div>
+                <div class="field full">
+                  <label>وصف المختبر الرقمي 3D</label>
+                  <textarea class="input textarea" data-cms-field="lab.desc" rows="2"></textarea>
+                </div>
+                <div class="field full">
+                  <label>وصف قسم المنشورات</label>
+                  <textarea class="input textarea" data-cms-field="posts.intro" rows="2"></textarea>
+                </div>
+                <div class="field">
+                  <label>عنوان قسم الاستوديو</label>
+                  <input class="input" data-cms-field="studio.title" type="text" />
+                </div>
+                <div class="field">
+                  <label>هاتف التواصل</label>
+                  <input class="input ltr" data-cms-field="contact.phone" type="text" />
+                </div>
+                <div class="field full">
+                  <label>وصف الاستوديو والفلسفة</label>
+                  <textarea class="input textarea" data-cms-field="studio.desc" rows="2"></textarea>
+                </div>
+                <div class="field full">
+                  <label>العنوان الكامل للاستوديو</label>
+                  <input class="input" data-cms-field="contact.address" type="text" />
+                </div>
+              </div>
+              <div class="cms-foot">
+                <span class="saved-msg" id="cms-saved-msg"></span>
+                <button type="submit" class="btn-dark">حفظ ونشر النصوص على الموقع</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- View 4: Services & Doctors -->
         <section class="view" id="view-services">
           <div class="grid-2">
             <div class="panel">
@@ -151,36 +323,51 @@
           </div>
         </section>
 
-        <!-- View 3: Settings -->
+        <!-- View 5: Security & Settings -->
         <section class="view" id="view-settings">
-          <div class="panel" style="max-width: 680px">
-            <h3 class="panel-title">معلومات الاستوديو والتخزين</h3>
-            <form id="settings-form" class="form-grid">
-              <div class="field">
-                <label for="s-name">اسم العيادة</label>
-                <input id="s-name" class="input" type="text" />
+          <div class="grid-2">
+            <div class="panel">
+              <h3 class="panel-title">تغيير بيانات الدخول والحماية</h3>
+              <form id="security-form" class="form-grid" autocomplete="off">
+                <div class="field full">
+                  <label for="sec-user">اسم المستخدم الجديد</label>
+                  <input id="sec-user" class="input ltr" type="text" required minlength="3" />
+                </div>
+                <div class="field full">
+                  <label for="sec-current-pw">كلمة المرور الحالية (مطلوبة للتأكيد)</label>
+                  <input id="sec-current-pw" class="input ltr" type="password" required />
+                </div>
+                <div class="field full">
+                  <label for="sec-new-pw">كلمة المرور الجديدة (8 أحرف على الأقل)</label>
+                  <input id="sec-new-pw" class="input ltr" type="password" required minlength="8" />
+                  <div class="pw-meter" aria-hidden="true"><span id="pw-meter-bar"></span></div>
+                  <small class="pw-hint" id="pw-meter-text">استخدم حروفاً كبيرة وصغيرة وأرقاماً أو رموزاً لزيادة الأمان.</small>
+                </div>
+                <div class="field full">
+                  <label for="sec-confirm-pw">تأكيد كلمة المرور الجديدة</label>
+                  <input id="sec-confirm-pw" class="input ltr" type="password" required minlength="8" />
+                </div>
+                <div class="field full" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+                  <span class="saved-msg" id="sec-msg"></span>
+                  <button type="submit" class="btn-dark">تحديث كلمة المرور المشفّرة</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">حالة الأمان والربط</h3>
+              <ul class="clean-list">
+                <li><strong>تشفير كلمة المرور</strong><span class="ok-txt">SHA-256 مملّح</span></li>
+                <li><strong>الحماية من التخمين العشوائي</strong><span class="ok-txt">قفل 60 ثانية بعد 5 محاولات</span></li>
+                <li><strong>القفل التلقائي عند الخمول</strong><span class="ok-txt">بعد 15 دقيقة</span></li>
+                <li><strong>التعقيم ضد ثغرات XSS</strong><span class="ok-txt">مفعّل بالكامل</span></li>
+                <li><strong>منع الأرشفة في محركات البحث</strong><span class="ok-txt">noindex مفعّل</span></li>
+                <li><strong>حالة التخزين السحابي</strong><span id="storage-pill">محلي + جاهز لـ D1</span></li>
+              </ul>
+              <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" class="pill-outline" id="lock-now-btn">قفل اللوحة الآن</button>
               </div>
-              <div class="field">
-                <label for="s-phone">هاتف الاستقبال</label>
-                <input id="s-phone" class="input ltr" type="text" />
-              </div>
-              <div class="field full">
-                <label for="s-address">العنوان</label>
-                <input id="s-address" class="input" type="text" />
-              </div>
-              <div class="field">
-                <label for="s-pin">تغيير رمز الدخول</label>
-                <input id="s-pin" class="input ltr" type="text" maxlength="8" placeholder="2026" />
-              </div>
-              <div class="field">
-                <label>حالة قاعدة البيانات</label>
-                <div class="storage-pill" id="storage-pill">تخزين محلي متزامن + جاهز لربط D1</div>
-              </div>
-              <div class="field full" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
-                <span class="saved-msg" id="saved-msg"></span>
-                <button type="submit" class="btn-dark">حفظ الإعدادات</button>
-              </div>
-            </form>
+            </div>
           </div>
         </section>
       </main>
@@ -228,6 +415,77 @@
           <div class="field full modal-actions">
             <button type="button" class="pill-outline" id="cancel-modal">إلغاء</button>
             <button type="submit" class="btn-dark">حفظ الموعد</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add / Edit Post Modal -->
+    <div class="modal-backdrop" id="post-editor-modal" hidden>
+      <div class="modal modal-lg">
+        <div class="modal-head">
+          <h3 id="post-modal-title">إضافة منشور جديد</h3>
+          <button type="button" class="icon-close" id="close-post-modal" aria-label="إغلاق">×</button>
+        </div>
+        <form id="post-form" class="form-grid">
+          <input type="hidden" id="p-id" />
+          <div class="field full">
+            <label for="p-title">عنوان المنشور</label>
+            <input id="p-title" class="input" type="text" required placeholder="مثال: نصائح للعناية بالعدسات الخزفية" />
+          </div>
+          <div class="field">
+            <label for="p-category">التصنيف</label>
+            <select id="p-category" class="input">
+              <option value="نصيحة طبية">نصيحة طبية</option>
+              <option value="علاجات 3D">علاجات 3D</option>
+              <option value="عرض خاص">عرض خاص</option>
+              <option value="أخبار العيادة">أخبار العيادة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p-status">الحالة</label>
+            <select id="p-status" class="input">
+              <option value="published">منشور للزوار</option>
+              <option value="draft">مسودة مخفية</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p-date">التاريخ</label>
+            <input id="p-date" class="input ltr" type="date" required />
+          </div>
+          <div class="field">
+            <label for="p-img-preset">صورة سريعة من الاستوديو</label>
+            <select id="p-img-preset" class="input">
+              <option value="">— اختر أو ارفع صورتك —</option>
+              <option value="assets/3d-veneer.jpg">مجسم عدسة خزفية 3D</option>
+              <option value="assets/3d-aligner.jpg">مجسم تقويم شفاف 3D</option>
+              <option value="assets/3d-implant.jpg">مجسم زراعة الأسنان 3D</option>
+              <option value="assets/suite.jpg">جناح العلاج المعماري</option>
+              <option value="assets/lounge.jpg">صالة الاستقبال الهادئة</option>
+              <option value="assets/hero-tooth.jpg">الضرس الخزفي الأبيض 3D</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="p-image">رابط الصورة أو رفع صورة من جهازك</label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <input id="p-image" class="input ltr" type="text" placeholder="assets/suite.jpg أو https://..." style="flex:1;min-width:200px" />
+              <label class="pill-outline" style="cursor:pointer">
+                رفع صورة
+                <input id="p-file" type="file" accept="image/*" hidden />
+              </label>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="p-excerpt">الوصف المختصر (يظهر على البطاقة)</label>
+            <textarea id="p-excerpt" class="input textarea" rows="2" required placeholder="ملخص قصير وجذاب للمنشور..."></textarea>
+          </div>
+          <div class="field full">
+            <label for="p-content">المحتوى الكامل (يظهر عند فتح المنشور)</label>
+            <textarea id="p-content" class="input textarea" rows="4" placeholder="اكتب تفاصيل المقال أو العرض هنا..."></textarea>
+          </div>
+          <div class="field full modal-actions">
+            <button type="button" class="pill-outline" id="cancel-post-modal">إلغاء</button>
+            <button type="submit" class="btn-dark">حفظ المنشور</button>
           </div>
         </form>
       </div>
