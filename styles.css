@@ -1,0 +1,1642 @@
+/* ==========================================================================
+   بسمة | استوديو طب الأسنان التجميلي — نظام التصميم (Option B + 3D Studio)
+   عاجي دافئ (#FAF8F4) · حجر طبيعي (#F2EEE7) · فحمي عميق (#151413) · شامبانيا (#B08B54)
+   ========================================================================== */
+
+:root {
+  --bg: #faf8f4;
+  --stone: #f2eee7;
+  --stone-2: #e9e3d8;
+  --card: #ffffff;
+
+  --line: #e4ddd0;
+  --line-strong: #d0c5b3;
+
+  --ink: #151413;
+  --ink-2: #57534d;
+  --muted: #878076;
+
+  --gold: #b08b54;
+  --gold-light: #cca974;
+  --gold-tint: #f4ede1;
+
+  --obsidian: #141312;
+  --obsidian-2: #1e1c1a;
+  --danger: #b5443c;
+
+  --font: "Alexandria", sans-serif;
+
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 28px;
+
+  --shadow-sm:
+    0 1px 2px rgba(21, 20, 19, 0.03),
+    0 6px 16px -4px rgba(21, 20, 19, 0.04);
+  --shadow:
+    0 2px 6px rgba(21, 20, 19, 0.035),
+    0 16px 36px -8px rgba(21, 20, 19, 0.07);
+  --shadow-lg:
+    0 4px 12px rgba(21, 20, 19, 0.04),
+    0 28px 64px -14px rgba(21, 20, 19, 0.11);
+
+  --max: 1240px;
+  --pad: clamp(20px, 4.5vw, 48px);
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--ink-2);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+::selection {
+  background: var(--gold-tint);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--font);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+
+.container {
+  width: min(var(--max), 100% - var(--pad) * 2);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(76px, 9.5vw, 128px);
+}
+
+.section-stone {
+  background: linear-gradient(
+    180deg,
+    var(--bg) 0%,
+    var(--stone) 10%,
+    var(--stone) 90%,
+    var(--bg) 100%
+  );
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.kicker.gold {
+  color: var(--gold-light);
+}
+
+.gold-rule {
+  display: block;
+  width: 58px;
+  height: 1.5px;
+  background: var(--gold);
+  margin-block: 24px;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(40px, 5vw, 60px);
+}
+
+.section-header h2 {
+  font-size: clamp(28px, 3.3vw, 42px);
+  font-weight: 700;
+  max-width: 18ch;
+}
+
+.section-intro {
+  max-width: 44ch;
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+/* ==========================================================================
+   Buttons — Minimal Pill Aesthetics
+   ========================================================================== */
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding-inline: 34px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #faf8f4;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s var(--ease),
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.btn-dark:hover {
+  background: #2b2825;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -6px rgba(21, 20, 19, 0.24);
+}
+
+.pill-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding-inline: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    border-color 0.22s var(--ease),
+    background-color 0.22s var(--ease),
+    color 0.22s var(--ease);
+}
+
+.pill-outline:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #faf8f4;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   Header — Clean Boutique Bar (Option B)
+   ========================================================================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    backdrop-filter 0.35s var(--ease);
+}
+
+.header.scrolled {
+  background: rgba(250, 248, 244, 0.9);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 78px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-name {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+}
+
+.brand-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--line-strong);
+}
+
+.brand-sub {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav a {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: color 0.2s var(--ease);
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--ink);
+}
+
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-btn {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  place-items: center;
+  color: var(--ink);
+}
+
+.mobile-nav {
+  display: none;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  padding: 12px var(--pad) 24px;
+}
+
+.mobile-nav.open {
+  display: block;
+}
+
+.mobile-nav a {
+  display: block;
+  padding: 13px 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.mobile-nav .btn-dark {
+  width: 100%;
+  margin-top: 18px;
+  border-bottom: 0;
+  color: #faf8f4;
+}
+
+/* ==========================================================================
+   Hero — Full-Screen 100svh Model 2 (Alabaster 3D Swiss Implant)
+   ========================================================================== */
+@keyframes heroImplantBreath {
+  0%,
+  100% {
+    transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(var(--hx, 0px), calc(var(--hy, 0px) - 8px), 0) scale(1.055);
+  }
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: 88px;
+  padding-bottom: 48px;
+  background: #f3efe8;
+  overflow: hidden;
+}
+
+.hero-3d-layer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 68%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-3d-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% 52%;
+  will-change: transform;
+  animation: heroImplantBreath 11s ease-in-out infinite;
+}
+
+.hero-3d-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      270deg,
+      #f3efe8 0%,
+      #f3efe8 34%,
+      rgba(243, 239, 232, 0.8) 46%,
+      rgba(243, 239, 232, 0) 64%
+    ),
+    linear-gradient(180deg, rgba(243, 239, 232, 0) 82%, var(--bg) 100%);
+}
+
+.hero-content-wrap {
+  position: relative;
+  z-index: 3;
+}
+
+.hero-copy {
+  max-width: 560px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 4.4vw, 58px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.hero-lead {
+  font-size: clamp(16.5px, 1.3vw, 19px);
+  line-height: 1.85;
+  color: var(--ink-2);
+  max-width: 40ch;
+}
+
+.hero-cta-wrap {
+  margin-top: 34px;
+}
+
+.hero-cta-wrap .btn-dark svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ==========================================================================
+   3D Flagship Treatments — Seamless Octane 3D Interactive Depth Cards
+   ========================================================================== */
+.showcase-3d-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card-3d {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--stone);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    border-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    transform 0.22s ease-out;
+}
+
+.card-3d:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-3d-stage {
+  position: relative;
+  aspect-ratio: 4 / 3.1;
+  background: #f0ece4;
+  overflow: hidden;
+}
+
+.card-3d-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 0.55s var(--ease);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-3d:hover .card-3d-stage img {
+    transform: scale(1.065);
+  }
+}
+
+.badge-3d {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(250, 248, 244, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(208, 197, 179, 0.7);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  direction: ltr;
+}
+
+.badge-3d svg {
+  width: 13px;
+  height: 13px;
+  color: var(--gold);
+}
+
+.card-3d-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 252, 245, 0.36),
+    rgba(255, 252, 245, 0) 70%
+  );
+  transition: opacity 0.3s var(--ease);
+}
+
+.card-3d:hover .card-3d-glare {
+  opacity: 1;
+}
+
+.card-3d-body {
+  padding: 24px 26px 28px;
+  background: var(--card);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(228, 221, 208, 0.7);
+}
+
+.card-3d-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.card-3d-body h3 {
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+.card-3d-body p {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+/* Secondary Quiet Clinical Row */
+.secondary-services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.sec-service {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 10px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.22s var(--ease);
+}
+
+.sec-service:hover {
+  background: var(--stone);
+}
+
+.sec-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  padding-top: 3px;
+}
+
+.sec-service h4 {
+  font-size: 16.5px;
+  font-weight: 700;
+}
+
+.sec-service p {
+  font-size: 14px;
+  color: var(--ink-2);
+  margin-top: 4px;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   Interactive 360° 3D Digital Lab (Obsidian & Champagne Gold CAD Canvas)
+   ========================================================================== */
+.section-dark-wrap {
+  padding-block: 16px;
+}
+
+.lab-3d {
+  background: var(--obsidian);
+  color: #e6e0d6;
+  border-radius: var(--radius-lg);
+  padding: clamp(28px, 4.5vw, 56px);
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.lab-3d-copy h2 {
+  color: #faf8f4;
+  font-size: clamp(26px, 3vw, 38px);
+}
+
+.lab-3d-copy > p {
+  margin-top: 14px;
+  font-size: 15.5px;
+  color: #b5aea2;
+  line-height: 1.8;
+}
+
+.lab-modes {
+  display: grid;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.lab-mode {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: start;
+  padding: 13px 16px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cfc8bc;
+  font-size: 14.5px;
+  font-weight: 500;
+  transition:
+    background-color 0.22s var(--ease),
+    border-color 0.22s var(--ease),
+    color 0.22s var(--ease);
+}
+
+.lab-mode span {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.lab-mode:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.lab-mode.is-active {
+  background: rgba(200, 164, 107, 0.14);
+  border-color: rgba(200, 164, 107, 0.55);
+  color: #fff;
+}
+
+.lab-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lab-specs strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1.2;
+}
+
+.lab-specs span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: #9e978b;
+}
+
+.lab-3d-viewport {
+  position: relative;
+  height: clamp(320px, 38vw, 460px);
+  border-radius: 20px;
+  background:
+    radial-gradient(60% 60% at 50% 50%, #24201c 0%, #11100f 100%);
+  border: 1px solid rgba(200, 164, 107, 0.2);
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.lab-3d-viewport.dragging {
+  cursor: grabbing;
+}
+
+#cad-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lab-hud-top {
+  position: absolute;
+  top: 16px;
+  inset-inline-start: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(20, 19, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  color: #d6cfc3;
+  pointer-events: none;
+}
+
+.hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-light);
+}
+
+.lab-hud-bottom {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(20, 19, 18, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  color: #b7b0a4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Studio & Philosophy
+   ========================================================================== */
+.studio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(36px, 6vw, 88px);
+  align-items: center;
+}
+
+.studio-photos {
+  position: relative;
+  padding-bottom: 52px;
+  padding-inline-end: 28px;
+}
+
+.studio-photo-primary {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 3.2;
+  box-shadow: var(--shadow-lg);
+}
+
+.studio-photo-inset {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: 52%;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 5px solid var(--bg);
+  box-shadow: var(--shadow-lg);
+}
+
+.studio-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate3d(0, 0, 0) scale(1.07);
+  will-change: transform;
+}
+
+.studio-copy h2 {
+  font-size: clamp(28px, 3.2vw, 40px);
+}
+
+.pillars {
+  display: grid;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.pillar {
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid var(--line-strong);
+}
+
+.pillar strong {
+  display: block;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.pillar p {
+  font-size: 14.5px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+.quiet-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.quiet-stats strong {
+  display: block;
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.quiet-stats span {
+  display: block;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Before & After Enamel Shade Simulator
+   ========================================================================== */
+.sim-layout {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.sim-text h2 {
+  font-size: clamp(26px, 3.1vw, 38px);
+}
+
+.sim-text p {
+  margin-top: 14px;
+  font-size: 16px;
+}
+
+.shades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.shade {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.shade i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(21, 20, 19, 0.16);
+  flex-shrink: 0;
+}
+
+.shade.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #faf8f4;
+}
+
+.sim-frame {
+  background: var(--card);
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+}
+
+.sim-stage {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--stone-2);
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.sim-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#sim-after {
+  clip-path: inset(0 0 0 var(--split, 50%));
+}
+
+.sim-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 50%);
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  pointer-events: none;
+}
+
+.sim-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--ink);
+  color: #faf8f4;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  place-items: center;
+}
+
+.sim-knob svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sim-tag {
+  position: absolute;
+  top: 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(250, 248, 244, 0.9);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.sim-tag.before {
+  left: 14px;
+}
+
+.sim-tag.after {
+  right: 14px;
+}
+
+/* ==========================================================================
+   Specialists (Male Doctors + Monolith Summary)
+   ========================================================================== */
+.doctors-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.95fr;
+  gap: 24px;
+}
+
+.doctor-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.doctor-img {
+  aspect-ratio: 4 / 4.3;
+  background: var(--stone);
+  overflow: hidden;
+}
+
+.doctor-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  transform: translate3d(0, 0, 0) scale(1.06);
+  will-change: transform;
+}
+
+.doctor-info {
+  padding: 22px 24px 26px;
+}
+
+.doctor-info h3 {
+  font-size: 20px;
+}
+
+.doctor-spec {
+  display: block;
+  margin-top: 3px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.doctor-info p {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.team-monolith {
+  background: var(--obsidian);
+  color: #dcd5c9;
+  border-radius: var(--radius);
+  padding: 34px 30px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+}
+
+.team-monolith h3 {
+  color: #faf8f4;
+  font-size: 23px;
+}
+
+.team-monolith > p {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: #aba396;
+}
+
+.monolith-list {
+  list-style: none;
+  margin-top: 24px;
+}
+
+.monolith-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 14.5px;
+  color: #f3efe8;
+}
+
+.monolith-list li:last-child {
+  border-bottom: 0;
+}
+
+.monolith-list li span:last-child {
+  color: var(--gold-light);
+  font-size: 13.5px;
+}
+
+/* ==========================================================================
+   FAQ — Minimal Hairline Rows
+   ========================================================================== */
+.faq-layout {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.faq-layout h2 {
+  font-size: clamp(28px, 3.2vw, 40px);
+}
+
+.faq-lead {
+  font-size: 15.5px;
+}
+
+.inline-phone {
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1px solid var(--gold);
+}
+
+.faq-list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.faq-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 4px;
+  text-align: start;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.faq-q .plus {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--ink);
+  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.faq-q .plus svg {
+  width: 15px;
+  height: 15px;
+}
+
+.faq-item.open .plus {
+  transform: rotate(45deg);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #faf8f4;
+}
+
+.faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease);
+}
+
+.faq-item.open .faq-a {
+  grid-template-rows: 1fr;
+}
+
+.faq-a > div {
+  overflow: hidden;
+}
+
+.faq-a p {
+  padding: 0 4px 22px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+/* ==========================================================================
+   Booking — Clean Architectural Consultation Panel
+   ========================================================================== */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+}
+
+.booking-aside h2 {
+  font-size: clamp(28px, 3.2vw, 40px);
+}
+
+.studio-meta-block {
+  margin-top: 32px;
+  display: grid;
+  gap: 22px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.meta-group h5 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.meta-group p {
+  font-size: 15.5px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.hours {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.hours li {
+  display: flex;
+  justify-content: space-between;
+  max-width: 300px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+.hours li.closed span:last-child {
+  color: var(--danger);
+}
+
+.booking-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: clamp(24px, 3.5vw, 40px);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.field > label,
+.field-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  font-size: 14.5px;
+  color: var(--ink);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--ink);
+  background: #fff;
+}
+
+.input.invalid {
+  border-color: var(--danger);
+}
+
+.phone-wrap {
+  display: flex;
+  direction: ltr;
+}
+
+.phone-wrap select {
+  width: 100px;
+  border-radius: 12px 0 0 12px;
+  border-right: 0;
+  background: var(--stone);
+}
+
+.phone-wrap .input:last-child {
+  border-radius: 0 12px 12px 0;
+  text-align: left;
+}
+
+.chips {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.chip {
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  text-align: center;
+  line-height: 1.35;
+  transition: all 0.2s var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--line-strong);
+}
+
+.chip small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.chip strong {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.chip.active {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.chip.active small,
+.chip.active strong {
+  color: #faf8f4;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.time {
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  direction: ltr;
+  transition: all 0.2s var(--ease);
+}
+
+.time:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.time.active {
+  background: var(--gold-tint);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.time:disabled {
+  color: #bdb6aa;
+  background: var(--stone);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.form-error {
+  display: none;
+  margin-bottom: 14px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #faeceb;
+  color: var(--danger);
+  font-size: 13.5px;
+}
+
+.form-error.show {
+  display: block;
+}
+
+.form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.form-foot small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.success {
+  display: none;
+  text-align: center;
+  padding: 24px 8px;
+}
+
+.success.show {
+  display: block;
+}
+
+.success-ic {
+  width: 64px;
+  height: 64px;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: var(--gold-tint);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+}
+
+.success-ic svg {
+  width: 28px;
+  height: 28px;
+}
+
+.success h3 {
+  font-size: 22px;
+  margin-top: 16px;
+}
+
+.ticket {
+  max-width: 420px;
+  margin: 22px auto;
+  text-align: start;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 6px 18px;
+}
+
+.ticket div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.ticket div:last-child {
+  border-bottom: 0;
+}
+
+.ticket span {
+  color: var(--muted);
+}
+
+.ticket strong {
+  color: var(--ink);
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  border-top: 1px solid var(--line);
+  padding-block: 32px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-copy {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .studio-photos img,
+  .doctor-img img,
+  .hero-3d-layer img {
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .nav {
+    display: none;
+  }
+  .menu-btn {
+    display: grid;
+  }
+  .hero-3d-layer {
+    width: 100%;
+    opacity: 0.42;
+  }
+  .hero-3d-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(243, 239, 232, 0.88) 0%,
+        rgba(243, 239, 232, 0.5) 45%,
+        rgba(243, 239, 232, 0.72) 82%,
+        var(--bg) 100%
+      );
+  }
+  .lab-3d,
+  .studio-grid,
+  .sim-layout,
+  .faq-layout,
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+  .showcase-3d-grid,
+  .secondary-services {
+    grid-template-columns: 1fr 1fr;
+  }
+  .doctors-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .team-monolith {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .brand-sep,
+  .brand-sub {
+    display: none;
+  }
+  .header-end .pill-outline {
+    padding-inline: 16px;
+    min-height: 36px;
+    font-size: 13px;
+  }
+  .hero {
+    min-height: 100svh;
+    align-items: flex-end;
+    padding-top: 84px;
+    padding-bottom: 52px;
+  }
+  .hero-3d-layer {
+    width: 100%;
+    height: 62%;
+    bottom: auto;
+    opacity: 0.96;
+  }
+  .hero-3d-layer img {
+    object-position: center 42%;
+  }
+  .hero-3d-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(243, 239, 232, 0.55) 0%,
+        rgba(243, 239, 232, 0.08) 28%,
+        rgba(243, 239, 232, 0.9) 56%,
+        #f3efe8 74%,
+        var(--bg) 100%
+      );
+  }
+  .hero h1 {
+    font-size: 36px;
+  }
+  .btn-dark {
+    width: 100%;
+  }
+  .showcase-3d-grid,
+  .secondary-services,
+  .doctors-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .lab-3d {
+    padding: 24px 20px;
+  }
+  .lab-3d-viewport {
+    height: 300px;
+  }
+  .chips,
+  .times {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .studio-photos {
+    padding-bottom: 36px;
+    padding-inline-end: 14px;
+  }
+}

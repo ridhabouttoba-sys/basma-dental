@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بسمة | استوديو طب الأسنان التجميلي والرقمي</title>
+    <meta
+      name="description"
+      content="استوديو بسمة لطب الأسنان التجميلي والرقمي: تشخيص ثلاثي الأبعاد، زراعة سويسرية دقيقة، عدسات خزفية طبيعية، وتقويم شفاف في مساحة هادئة صُممت لراحتك."
+    />
+    <link rel="preload" as="image" href="assets/hero-tooth.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23151413'/%3E%3Cpath d='M14 11c-3 0-5 2.3-5 5.6 0 3 1.3 5 2.2 7.6.8 2.4 1.1 6.3 3.1 6.3 1.8 0 2-3.6 2.6-5.6.4-1.2 1-1.7 2.1-1.7s1.7.5 2.1 1.7c.6 2 .8 5.6 2.6 5.6 2 0 2.3-3.9 3.1-6.3.9-2.6 2.2-4.6 2.2-7.6 0-3.3-2-5.6-5-5.6-2.2 0-3.3 1.2-5 1.2s-2.8-1.2-5-1.2z' fill='%23C8A46B'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Minimal SVG icon sprite -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M11 6l-6 6 6 6" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </symbol>
+        <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" />
+        </symbol>
+        <symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+          <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 8h16M4 16h11" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- Minimal Boutique Header (Option B — 1 quiet pill button, clean hairline) -->
+    <header class="header" id="header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="بسمة — استوديو طب الأسنان">
+          <span class="brand-name">بسمة</span>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-sub">استوديو طب الأسنان التجميلي</span>
+        </a>
+
+        <nav aria-label="القائمة الرئيسية">
+          <ul class="nav" id="nav">
+            <li><a href="#studio">الاستوديو</a></li>
+            <li><a href="#treatments">العلاجات 3D</a></li>
+            <li><a href="#scanner-3d">المختبر الرقمي</a></li>
+            <li><a href="#doctors">الأطباء</a></li>
+            <li><a href="#faq">الأسئلة</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-end">
+          <a href="#booking" class="pill-outline">احجز موعداً</a>
+          <button class="menu-btn" id="menu-btn" aria-label="القائمة" aria-expanded="false">
+            <svg width="22" height="22"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-nav" id="mobile-nav">
+        <a href="#studio">الاستوديو</a>
+        <a href="#treatments">العلاجات 3D</a>
+        <a href="#scanner-3d">المختبر الرقمي</a>
+        <a href="#doctors">الأطباء</a>
+        <a href="#faq">الأسئلة</a>
+        <a href="#booking" class="btn-dark">احجز استشارتك الخاصة</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ====================================================================
+           HERO — Full-Screen 100svh Model 2 (Alabaster 3D Swiss Implant)
+           ==================================================================== -->
+      <section class="hero" id="hero">
+        <div class="hero-3d-layer" id="hero-3d-layer" aria-hidden="true">
+          <img
+            src="assets/hero-tooth.jpg"
+            alt=""
+            width="1152"
+            height="864"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-3d-scrim" aria-hidden="true"></div>
+
+        <div class="container hero-content-wrap">
+          <div class="hero-copy">
+            <span class="kicker">طب الأسنان التجميلي والرقمي · 3D</span>
+            <h1>
+              ابتسامة طبيعية
+              <br />
+              تنسجم مع ملامحك
+            </h1>
+            <span class="gold-rule" aria-hidden="true"></span>
+            <p class="hero-lead">
+              تخطيط ثلاثي الأبعاد ورعاية هادئة دقيقة داخل مساحة صُممت لراحتك.
+            </p>
+            <div class="hero-cta-wrap">
+              <a href="#booking" class="btn-dark">
+                احجز استشارتك الخاصة
+                <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           3D FLAGSHIP TREATMENTS — Photorealistic Octane 3D Interactive Cards
+           ==================================================================== -->
+      <section class="section" id="treatments">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="kicker">العلاجات المتخصصة · 3D</span>
+              <h2>دقة هندسية بملمس طبيعي</h2>
+            </div>
+            <p class="section-intro">
+              تُصمم كل حالة رقمياً بأبعاد ثلاثية قبل البدء، باستخدام خزف سويسري شفاف وتيتانيوم حيوي عالي النقاء.
+            </p>
+          </div>
+
+          <!-- 3 Interactive Photorealistic 3D Depth Cards -->
+          <div class="showcase-3d-grid">
+            <article class="card-3d reveal" data-tilt3d data-book="implant" tabindex="0" role="button" aria-label="حجز زراعة الأسنان السويسرية">
+              <div class="card-3d-stage">
+                <span class="badge-3d"><svg><use href="#i-cube" /></svg> 3D</span>
+                <img
+                  src="assets/3d-implant.jpg"
+                  alt="مجسم ثلاثي الأبعاد واقعي لزرعة أسنان تيتانيوم وتاج خزفي"
+                  width="1000"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="card-3d-glare" aria-hidden="true"></span>
+              </div>
+              <div class="card-3d-body">
+                <div class="card-3d-meta">
+                  <span>01</span>
+                  <span>تيتانيوم سويسري · تاج زيركونيوم</span>
+                </div>
+                <h3>زراعة الأسنان الرقمية</h3>
+                <p>تعويض جذري فائق الثبات يُخطط ثلاثي الأبعاد ليتكامل مع العظم واللثة كأنه سن طبيعي تماماً.</p>
+              </div>
+            </article>
+
+            <article class="card-3d reveal" data-tilt3d data-book="veneers" tabindex="0" role="button" aria-label="حجز العدسات الخزفية الدقيقة">
+              <div class="card-3d-stage">
+                <span class="badge-3d"><svg><use href="#i-cube" /></svg> 3D</span>
+                <img
+                  src="assets/3d-veneer.jpg"
+                  alt="مجسم ثلاثي الأبعاد واقعي لعدسة خزفية رقيقة أمام السن"
+                  width="1000"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="card-3d-glare" aria-hidden="true"></span>
+              </div>
+              <div class="card-3d-body">
+                <div class="card-3d-meta">
+                  <span>02</span>
+                  <span>سماكة 0.2 مم · شفافية المينا</span>
+                </div>
+                <h3>العدسات الخزفية الدقيقة</h3>
+                <p>قشور خزفية فائقة الرقة تُنحت يدوياً ورقمياً لتصحيح اللون والتناسق مع الحفاظ على بنية السن.</p>
+              </div>
+            </article>
+
+            <article class="card-3d reveal" data-tilt3d data-book="aligners" tabindex="0" role="button" aria-label="حجز التقويم الشفاف الرقمي">
+              <div class="card-3d-stage">
+                <span class="badge-3d"><svg><use href="#i-cube" /></svg> 3D</span>
+                <img
+                  src="assets/3d-aligner.jpg"
+                  alt="مجسم ثلاثي الأبعاد واقعي لقالب التقويم الشفاف"
+                  width="1000"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="card-3d-glare" aria-hidden="true"></span>
+              </div>
+              <div class="card-3d-body">
+                <div class="card-3d-meta">
+                  <span>03</span>
+                  <span>بوليمر طبي شفاف · بدون أسلاك</span>
+                </div>
+                <h3>التقويم الشفاف الرقمي</h3>
+                <p>سلسلة قوالب شفافة مصممة بمحاكاة ثلاثية الأبعاد تمنحك اصطفافاً متوازناً بهدوء وراحة يومية.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quiet Secondary Clinical Treatments Row (Zero button clutter) -->
+          <div class="secondary-services reveal">
+            <a href="#booking" class="sec-service" data-book="whitening">
+              <span class="sec-num">04</span>
+              <div>
+                <h4>تبييض الأسنان الضوئي الآمن</h4>
+                <p>تفتيح مدروس لدرجة المينا في جلسة واحدة هادئة دون أي تحسس.</p>
+              </div>
+            </a>
+            <a href="#booking" class="sec-service" data-book="root">
+              <span class="sec-num">05</span>
+              <div>
+                <h4>العلاج المجهري للجذور</h4>
+                <p>علاج دقيق تحت التكبير البصري للحفاظ على السن الطبيعي بأقصى راحة.</p>
+              </div>
+            </a>
+            <a href="#booking" class="sec-service" data-book="checkup">
+              <span class="sec-num">06</span>
+              <div>
+                <h4>الفحص الشامل والوقاية الدورية</h4>
+                <p>تقييم رقمي متكامل لصحة اللثة والمينا مع تنظيف لطيف بالموجات الدقيقة.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           INTERACTIVE 360° 3D DIGITAL LAB — Live Rotating 3D CAD Point-Cloud
+           ==================================================================== -->
+      <section class="section-dark-wrap" id="scanner-3d">
+        <div class="container">
+          <div class="lab-3d reveal">
+            <div class="lab-3d-copy">
+              <span class="kicker gold">المختبر الرقمي ثلاثي الأبعاد</span>
+              <h2>شاهد خطة علاجك بأبعاد ثلاثية قبل أول إجراء</h2>
+              <p>
+                نستبدل الطبعات التقليدية المزعجة بماسح ضوئي رقمي يلتقط 6,000 صورة في الثانية لبناء مجسم ثلاثي الأبعاد دقيق لأسنانك.
+              </p>
+
+              <!-- Minimal 3D Model Switcher -->
+              <div class="lab-modes" role="tablist" aria-label="نماذج المحاكاة ثلاثية الأبعاد">
+                <button type="button" class="lab-mode is-active" role="tab" aria-selected="true" data-model="arch">
+                  <span>01</span> المسح الرقمي للقوس
+                </button>
+                <button type="button" class="lab-mode" role="tab" aria-selected="false" data-model="implant">
+                  <span>02</span> هندسة الزراعة 3D
+                </button>
+                <button type="button" class="lab-mode" role="tab" aria-selected="false" data-model="align">
+                  <span>03</span> محاكاة حركة التقويم
+                </button>
+              </div>
+
+              <div class="lab-specs">
+                <div>
+                  <strong class="ltr">20 μm</strong>
+                  <span>دقة المسح المجهري</span>
+                </div>
+                <div>
+                  <strong class="ltr">360°</strong>
+                  <span>معاينة تفاعلية شاملة</span>
+                </div>
+                <div>
+                  <strong>3 دقائق</strong>
+                  <span>لبناء المجسم الكامل</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-3d-viewport" id="lab-viewport">
+              <canvas
+                id="cad-canvas"
+                aria-label="مجسم ثلاثي الأبعاد تفاعلي يمكنك سحبه وتدويره بزاوية 360 درجة"
+              ></canvas>
+              <div class="lab-hud-top">
+                <span class="hud-dot"></span>
+                <span id="cad-label">نموذج المسح الضوئي للقوس العلوي — CAD 3D</span>
+              </div>
+              <div class="lab-hud-bottom">
+                <span>اسحب يميناً ويساراً لتدوير المجسم 360°</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           THE STUDIO & PHILOSOPHY — Sunlit Architectural Photography
+           ==================================================================== -->
+      <section class="section" id="studio">
+        <div class="container studio-grid">
+          <div class="studio-photos reveal">
+            <figure class="studio-photo-primary">
+              <img
+                src="assets/suite.jpg"
+                alt="جناح علاجي خاص مشرق بتصميم الحجر الطبيعي وخشب البلوط"
+                width="1152"
+                height="864"
+                loading="lazy"
+                data-parallax="12"
+              />
+            </figure>
+            <figure class="studio-photo-inset">
+              <img
+                src="assets/lounge.jpg"
+                alt="صالة الاستقبال الهادئة في استوديو بسمة"
+                width="1344"
+                height="756"
+                loading="lazy"
+                data-parallax="-12"
+              />
+            </figure>
+          </div>
+
+          <div class="studio-copy reveal">
+            <span class="kicker">الاستوديو والفلسفة</span>
+            <h2>مساحة صُممت لتزيل رهبة عيادات الأسنان</h2>
+            <span class="gold-rule" aria-hidden="true"></span>
+            <p>
+              صممنا استوديو بسمة بروح معمارية دافئة وإضاءة طبيعية هادئة. نخصص وقتاً كاملاً لكل مراجع دون ازدحام في صالة الانتظار، ونشرح كل تفصيل بوضوح تام.
+            </p>
+
+            <div class="pillars">
+              <div class="pillar">
+                <strong>مواعيد خاصة بلا انتظار</strong>
+                <p>جدولة دقيقة تضمن دخولك في موعدك المحدد وخصوصية كاملة طوال الجلسة.</p>
+              </div>
+              <div class="pillar">
+                <strong>تخدير رقمي هادئ</strong>
+                <p>تقنيات تخدير موضعي إلكترونية مضبوطة الضغط لتجربة مريحة خالية من الألم.</p>
+              </div>
+              <div class="pillar">
+                <strong>تعقيم سويسري وشفافية تامة</strong>
+                <p>بروتوكول تعقيم صارم لكل أداة، وخطة علاج مكتوبة ومفصلة قبل البدء.</p>
+              </div>
+            </div>
+
+            <div class="quiet-stats">
+              <div><strong>17</strong><span>عاماً من الخبرة</span></div>
+              <div><strong>+12,000</strong><span>مراجع يثق بنا</span></div>
+              <div><strong>4.9 ★</strong><span>تقييم المراجعين</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           BEFORE & AFTER ENAMEL SHADE SIMULATOR (Clean, Warm Alabaster Frame)
+           ==================================================================== -->
+      <section class="section section-stone" id="simulator">
+        <div class="container sim-layout">
+          <div class="sim-text reveal">
+            <span class="kicker">معاينة الدرجات الطبيعية</span>
+            <h2>إشراقة متوازنة تحترم طبيعة ملامحك</h2>
+            <p>
+              نؤمن بأن الابتسامة الأجمل هي الأكثر طبيعية. اسحب المؤشر وجرّب درجات الإشراقة المختلفة من البياض الطبيعي الدافئ إلى الإشراقة الناصعة.
+            </p>
+            <div class="shades" role="radiogroup" aria-label="درجة اللون">
+              <button type="button" class="shade" data-level="0.45" role="radio" aria-checked="false">
+                <i style="background: #efe6d0"></i>
+                <span>A2 · طبيعي دافئ</span>
+              </button>
+              <button type="button" class="shade active" data-level="0.75" role="radio" aria-checked="true">
+                <i style="background: #f6f1e4"></i>
+                <span>A1 · إشراقة متوازنة</span>
+              </button>
+              <button type="button" class="shade" data-level="1" role="radio" aria-checked="false">
+                <i style="background: #fcfbf7"></i>
+                <span>BL2 · ناصع خزفي</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sim-frame reveal">
+            <div class="sim-stage" id="sim-stage" style="--split: 50%">
+              <canvas id="sim-before" aria-label="قبل التبييض"></canvas>
+              <canvas id="sim-after" aria-label="بعد التبييض"></canvas>
+              <span class="sim-tag before">قبل</span>
+              <span class="sim-tag after">بعد</span>
+              <div class="sim-divider"><span class="sim-knob"><svg><use href="#i-split" /></svg></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SPECIALISTS — Male Specialists Portraits + Quiet Authority
+           ==================================================================== -->
+      <section class="section" id="doctors">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="kicker">الفريق الطبي</span>
+              <h2>إشراف تخصصي دقيق على كل حالة</h2>
+            </div>
+            <p class="section-intro">
+              تُدرس الحالات المركبة والتجميلية بشكل مشترك بين أخصائيي الجراحة والتركيبات والتقويم لضمان نتيجة متكاملة.
+            </p>
+          </div>
+
+          <div class="doctors-grid">
+            <article class="doctor-card reveal">
+              <div class="doctor-img">
+                <img
+                  src="assets/dr-karim.jpg"
+                  alt="د. كريم بن علي — أخصائي زراعة وجراحة الفم"
+                  width="864"
+                  height="1152"
+                  loading="lazy"
+                  data-parallax="10"
+                />
+              </div>
+              <div class="doctor-info">
+                <h3>د. كريم بن علي</h3>
+                <span class="doctor-spec">أخصائي زراعة الأسنان وجراحة الفم المجهرية</span>
+                <p>15 عاماً من الخبرة في الزراعة الرقمية الفورية وإعادة تأهيل الابتسامة المتكاملة.</p>
+              </div>
+            </article>
+
+            <article class="doctor-card reveal">
+              <div class="doctor-img">
+                <img
+                  src="assets/dr-yassine.jpg"
+                  alt="د. ياسين منصوري — أخصائي تجميل الأسنان والتقويم الرقمي"
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                  data-parallax="10"
+                />
+              </div>
+              <div class="doctor-info">
+                <h3>د. ياسين منصوري</h3>
+                <span class="doctor-spec">أخصائي التركيبات الخزفية والتقويم الشفاف</span>
+                <p>12 عاماً من الخبرة في تصميم الابتسامة ثلاثي الأبعاد والعدسات الخزفية فائقة الرقة.</p>
+              </div>
+            </article>
+
+            <aside class="team-monolith reveal">
+              <span class="kicker gold">تكامل التخصصات</span>
+              <h3>8 أخصائيين تحت سقف واحد</h3>
+              <p>نجمع كافة التخصصات الدقيقة داخل الاستوديو لنجنّبك التنقل بين مراكز متعددة.</p>
+              <ul class="monolith-list">
+                <li><span>زراعة وجراحة الفم</span><span>طبيبان</span></li>
+                <li><span>تجميل وعدسات خزفية</span><span>طبيبان</span></li>
+                <li><span>تقويم الأسنان الرقمي</span><span>طبيب أخصائي</span></li>
+                <li><span>علاج الجذور المجهري</span><span>طبيبان</span></li>
+                <li><span>وقاية وعناية متقدمة</span><span>طبيب أخصائي</span></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           FAQ — Clean Hairline Editorial Accordion
+           ==================================================================== -->
+      <section class="section section-stone" id="faq">
+        <div class="container faq-layout">
+          <div class="reveal">
+            <span class="kicker">الأسئلة الشائعة</span>
+            <h2>تفاصيل تهمك قبل الزيارة</h2>
+            <span class="gold-rule" aria-hidden="true"></span>
+            <p class="faq-lead">
+              لأي استفسار خاص بحالتك، يسعدنا تواصلك المباشر عبر الهاتف
+              <a href="tel:+213550120120" class="ltr inline-phone">0550 12 01 20</a>.
+            </p>
+          </div>
+
+          <div class="faq-list reveal" id="faq-list">
+            <div class="faq-item open">
+              <button type="button" class="faq-q" aria-expanded="true">
+                ماذا تشمل الاستشارة الأولى في الاستوديو؟
+                <span class="plus"><svg><use href="#i-plus" /></svg></span>
+              </button>
+              <div class="faq-a">
+                <div>
+                  <p>تشمل فحصاً سريرياً شاملاً ومناقشة هادئة لاحتياجاتك، مع شرح الخيارات العلاجية والتكلفة التفصيلية قبل اتخاذ أي قرار.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                هل يمكنني رؤية شكل ابتسامتي المتوقع قبل بدء العدسات أو التقويم؟
+                <span class="plus"><svg><use href="#i-plus" /></svg></span>
+              </button>
+              <div class="faq-a">
+                <div>
+                  <p>نعم، عبر المسح الرقمي ثلاثي الأبعاد نُعدّ محاكاة دقيقة لشكل الأسنان وتناسقها مع ملامح الوجه لمراجعتها واعتمادها معك قبل التنفيذ.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                هل زراعة الأسنان تتم بدون ألم؟
+                <span class="plus"><svg><use href="#i-plus" /></svg></span>
+              </button>
+              <div class="faq-a">
+                <div>
+                  <p>بفضل التخطيط الرقمي المسبق والتخدير الموضعي الإلكتروني، يتم الإجراء بدقة وهدوء تام دون ألم أثناء الجلسة، وبفترة تعافٍ سريعة جداً.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                هل تتوفر خطط دفع مرنة للعلاجات المتكاملة؟
+                <span class="plus"><svg><use href="#i-plus" /></svg></span>
+              </button>
+              <div class="faq-a">
+                <div>
+                  <p>نوفر جدولة دفعات مريحة بدون فوائد على مراحل العلاج في حالات الزراعة والتقويم الشفاف وتجميل الابتسامة.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           PRIVATE CONSULTATION BOOKING — Calm, Uncluttered, 1 Submit CTA
+           ==================================================================== -->
+      <section class="section" id="booking">
+        <div class="container booking-layout">
+          <div class="booking-aside reveal">
+            <span class="kicker">حجز موعد خاص</span>
+            <h2>احجز استشارتك في أقل من دقيقة</h2>
+            <span class="gold-rule" aria-hidden="true"></span>
+            <p>اختر الخدمة والوقت الملائم لك، وسيتواصل معك منسق المواعيد لتأكيد زيارتك الخاصة.</p>
+
+            <div class="studio-meta-block">
+              <div class="meta-group">
+                <h5>العنوان</h5>
+                <p>شارع الاستقلال، حي النخيل، الطابق الأول</p>
+              </div>
+              <div class="meta-group">
+                <h5>التواصل المباشر</h5>
+                <p><a href="tel:+213550120120" class="ltr">0550 12 01 20</a></p>
+              </div>
+              <div class="meta-group">
+                <h5>أوقات الاستقبال</h5>
+                <ul class="hours" id="hours">
+                  <li data-day="6"><span>السبت – الأربعاء</span><span class="ltr">09:00 – 20:00</span></li>
+                  <li data-day="4"><span>الخميس</span><span class="ltr">09:00 – 14:00</span></li>
+                  <li data-day="5" class="closed"><span>الجمعة</span><span>مغلق</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-panel reveal">
+            <form id="booking-form" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="b-service">العلاج المطلوب</label>
+                  <select id="b-service" class="input"></select>
+                </div>
+                <div class="field">
+                  <label for="b-doctor">الأخصائي</label>
+                  <select id="b-doctor" class="input"></select>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label">اليوم</span>
+                <div class="chips" id="b-days" role="radiogroup" aria-label="اختر اليوم"></div>
+              </div>
+
+              <div class="field">
+                <span class="field-label">الوقت المتاح</span>
+                <div class="times" id="b-times" role="radiogroup" aria-label="اختر الوقت"></div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="b-name">الاسم الكامل</label>
+                  <input id="b-name" class="input" type="text" placeholder="مثال: كريم منصوري" autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="b-phone">رقم الهاتف</label>
+                  <div class="phone-wrap">
+                    <select id="b-code" class="input" aria-label="رمز الدولة">
+                      <option>+213</option>
+                      <option>+216</option>
+                      <option>+212</option>
+                      <option>+966</option>
+                      <option>+971</option>
+                    </select>
+                    <input id="b-phone" class="input" type="tel" placeholder="550 12 34 56" autocomplete="tel" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-error" id="form-error" role="alert">يرجى اختيار الوقت وإدخال الاسم ورقم هاتف صحيح.</div>
+
+              <div class="form-foot">
+                <small id="next-slot">أقرب موعد متاح هذا الأسبوع</small>
+                <button type="submit" class="btn-dark">تأكيد الموعد</button>
+              </div>
+            </form>
+
+            <div class="success" id="success" role="status">
+              <span class="success-ic"><svg><use href="#i-check" /></svg></span>
+              <h3>تم تسجيل طلب موعدك</h3>
+              <p>سيتصل بك منسق المواعيد قريباً لتأكيد التفاصيل.</p>
+              <div class="ticket" id="ticket"></div>
+              <button type="button" class="pill-outline" id="new-booking">حجز موعد آخر</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="brand">
+          <span class="brand-name">بسمة</span>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-sub">استوديو طب الأسنان التجميلي</span>
+        </div>
+        <div class="footer-copy" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+          <span>© 2026 استوديو بسمة لطب الأسنان. جميع الحقوق محفوظة.</span>
+          <a href="admin.html" style="color:var(--gold);font-weight:600">لوحة التحكم</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
